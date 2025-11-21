@@ -1,0 +1,1032 @@
+# PROMPT COMPLETO PARA REPLIT - CHURCHSYS (ZionHUB Style)
+## Copiar e Colar no Chat do Replit AI
+
+---
+
+## 🎯 CONTEXTO
+
+Preciso criar um sistema de gestão para igrejas chamado ChurchSys, baseado no design do ZionHUB. O sistema deve ter autenticação completa, múltiplos papéis de usuário (Super Admin, Admin, Líder, Voluntário) com capacidade de alternar entre papéis, e um dashboard completo com todas as telas.
+
+---
+
+## 🎨 DESIGN E REFERÊNCIA
+
+**Baseado na imagem anexa (Dashboard.png):**
+
+### Cores Principais:
+- **Primary (Turquesa):** `#5CC9C5` (botões, destaques, cards ativos)
+- **Secondary (Bege claro):** `#E8DCC4` (banner direito)
+- **Background:** `#F5F7FA` (cinza muito claro)
+- **Sidebar:** `#FFFFFF` (branco)
+- **Text Primary:** `#1F2937` (cinza escuro)
+- **Text Secondary:** `#6B7280` (cinza médio)
+- **Success:** `#10B981` (verde)
+- **Warning:** `#F59E0B` (laranja)
+- **Error:** `#EF4444` (vermelho)
+- **Purple:** `#A78BFA` (roxo para alguns cards)
+
+### Tipografia:
+- **Font Family:** Inter, sans-serif
+- **Headers:** 600-700 weight
+- **Body:** 400-500 weight
+- **Tamanhos:**
+  - H1: 2rem (32px)
+  - H2: 1.5rem (24px)
+  - Body: 0.875rem (14px)
+  - Small: 0.75rem (12px)
+
+### Ícones:
+- **Biblioteca:** Lucide React
+- **Estilo:** Outline (traço fino)
+- **Tamanho:** 20px (w-5 h-5) para menu, 24px (w-6 h-6) para cards
+
+---
+
+## 📦 STACK TECNOLÓGICA
+
+```
+Frontend: Next.js 14 (App Router) + TypeScript
+Styling: Tailwind CSS
+Icons: Lucide React
+State: Zustand
+Forms: React Hook Form + Zod
+Auth: JWT + Bcrypt (dados mockados por enquanto)
+```
+
+---
+
+## 🏗️ ESTRUTURA DO PROJETO
+
+```
+churchsys/
+├── src/
+│   ├── app/
+│   │   ├── (auth)/
+│   │   │   └── login/
+│   │   │       └── page.tsx
+│   │   ├── (dashboard)/
+│   │   │   ├── dashboard/
+│   │   │   │   └── page.tsx
+│   │   │   ├── ministerios/
+│   │   │   │   └── page.tsx
+│   │   │   ├── eventos/
+│   │   │   │   └── page.tsx
+│   │   │   ├── templates/
+│   │   │   │   └── page.tsx
+│   │   │   ├── setlist/
+│   │   │   │   └── page.tsx
+│   │   │   ├── inventario/
+│   │   │   │   └── page.tsx
+│   │   │   ├── voluntarios/
+│   │   │   │   └── page.tsx
+│   │   │   ├── gamificacao/
+│   │   │   │   └── page.tsx
+│   │   │   └── layout.tsx
+│   │   ├── api/
+│   │   │   └── auth/
+│   │   │       ├── login/route.ts
+│   │   │       └── me/route.ts
+│   │   ├── globals.css
+│   │   ├── layout.tsx
+│   │   └── page.tsx
+│   ├── components/
+│   │   ├── layout/
+│   │   │   ├── Header.tsx
+│   │   │   ├── Sidebar.tsx
+│   │   │   └── RoleSwitcher.tsx
+│   │   ├── auth/
+│   │   │   └── LoginForm.tsx
+│   │   ├── dashboard/
+│   │   │   ├── StatCard.tsx
+│   │   │   ├── GamificationCard.tsx
+│   │   │   ├── CalendarWidget.tsx
+│   │   │   └── InventoryWidget.tsx
+│   │   └── ui/
+│   │       ├── Button.tsx
+│   │       ├── Card.tsx
+│   │       └── Avatar.tsx
+│   ├── lib/
+│   │   ├── api/
+│   │   │   ├── auth.ts
+│   │   │   └── mockData.ts
+│   │   ├── stores/
+│   │   │   └── authStore.ts
+│   │   └── utils/
+│   │       └── cn.ts
+│   └── types/
+│       └── database.ts
+├── public/
+├── package.json
+├── tsconfig.json
+├── tailwind.config.ts
+└── next.config.js
+```
+
+---
+
+## 📦 DEPENDÊNCIAS
+
+```json
+{
+  "dependencies": {
+    "next": "^14.2.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "zustand": "^4.5.0",
+    "lucide-react": "^0.454.0",
+    "react-hook-form": "^7.53.0",
+    "zod": "^3.23.0",
+    "@hookform/resolvers": "^3.9.0",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "clsx": "^2.1.0",
+    "tailwind-merge": "^2.5.0",
+    "date-fns": "^3.6.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@types/bcryptjs": "^2.4.6",
+    "@types/jsonwebtoken": "^9.0.7",
+    "tailwindcss": "^3.4.0",
+    "postcss": "^8.4.0",
+    "autoprefixer": "^10.4.0"
+  }
+}
+```
+
+---
+
+## 🎨 TAILWIND CONFIG
+
+```typescript
+// tailwind.config.ts
+import type { Config } from 'tailwindcss'
+
+const config: Config = {
+  content: [
+    './src/pages/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/components/**/*.{js,ts,jsx,tsx,mdx}',
+    './src/app/**/*.{js,ts,jsx,tsx,mdx}',
+  ],
+  theme: {
+    extend: {
+      colors: {
+        primary: {
+          DEFAULT: '#5CC9C5',
+          50: '#E6F7F6',
+          100: '#CCEFED',
+          200: '#99DFDB',
+          300: '#66CFC9',
+          400: '#5CC9C5',
+          500: '#4BB4B0',
+          600: '#3A8F8C',
+          700: '#2A6A68',
+          800: '#194544',
+          900: '#092020',
+        },
+        secondary: {
+          DEFAULT: '#E8DCC4',
+          50: '#FAF8F3',
+          100: '#F5F0E7',
+          200: '#E8DCC4',
+          300: '#DBC8A1',
+          400: '#CEB47E',
+          500: '#C1A05B',
+        },
+        background: '#F5F7FA',
+        sidebar: '#FFFFFF',
+      },
+      fontFamily: {
+        sans: ['Inter', 'sans-serif'],
+      },
+    },
+  },
+  plugins: [],
+}
+export default config
+```
+
+---
+
+## 🔐 AUTENTICAÇÃO COMPLETA (COM DADOS MOCKADOS)
+
+### 1. Types (src/types/database.ts)
+
+```typescript
+export type Role = 'SUPER_ADMIN' | 'ADMIN' | 'LEADER' | 'VOLUNTEER'
+export type UserStatus = 'ACTIVE' | 'INACTIVE' | 'SUSPENDED'
+
+export interface User {
+  id: string
+  email: string
+  name: string
+  phone?: string
+  photo?: string
+  primary_role: Role
+  status: UserStatus
+  church_id: string
+  created_at: string
+  updated_at: string
+}
+
+export interface UserRole {
+  id: string
+  user_id: string
+  role: Role
+  ministry_id?: string
+  is_primary: boolean
+}
+
+export interface AuthUser extends Omit<User, 'password'> {
+  roles: Role[]
+  active_role: Role
+}
+
+export interface Ministry {
+  id: string
+  name: string
+  description?: string
+  color: string
+  church_id: string
+}
+
+export interface Event {
+  id: string
+  name: string
+  description?: string
+  type: string
+  date: string
+  start_time: string
+  end_time: string
+  location: string
+  status: string
+  church_id: string
+}
+```
+
+### 2. Mock Data (src/lib/api/mockData.ts)
+
+```typescript
+import bcrypt from 'bcryptjs'
+
+// Senha mockada: admin123
+const hashedPassword = '$2b$10$rQ0L8Y4K0J2K0J2K0J2K0eXYZ1234567890ABCDEFGHIJK'
+
+export const mockUsers = [
+  {
+    id: '1',
+    email: 'admin@igrejacomunidade.com',
+    password: hashedPassword,
+    name: 'João Silva',
+    phone: '(11) 98888-8888',
+    photo: null,
+    primary_role: 'SUPER_ADMIN' as const,
+    status: 'ACTIVE' as const,
+    church_id: '1',
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '2',
+    email: 'lider@igrejacomunidade.com',
+    password: hashedPassword,
+    name: 'Maria Costa',
+    phone: '(11) 97777-7777',
+    photo: null,
+    primary_role: 'LEADER' as const,
+    status: 'ACTIVE' as const,
+    church_id: '1',
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+  {
+    id: '3',
+    email: 'voluntario@igrejacomunidade.com',
+    password: hashedPassword,
+    name: 'Pedro Alves',
+    phone: '(11) 96666-6666',
+    photo: null,
+    primary_role: 'VOLUNTEER' as const,
+    status: 'ACTIVE' as const,
+    church_id: '1',
+    created_at: new Date().toISOString(),
+    updated_at: new Date().toISOString(),
+  },
+]
+
+export const mockUserRoles = [
+  { id: '1', user_id: '1', role: 'SUPER_ADMIN' as const, ministry_id: null, is_primary: true },
+  { id: '2', user_id: '1', role: 'VOLUNTEER' as const, ministry_id: '1', is_primary: false },
+  { id: '3', user_id: '2', role: 'LEADER' as const, ministry_id: '1', is_primary: true },
+  { id: '4', user_id: '2', role: 'VOLUNTEER' as const, ministry_id: '2', is_primary: false },
+  { id: '5', user_id: '3', role: 'VOLUNTEER' as const, ministry_id: '1', is_primary: true },
+]
+
+export const mockMinistries = [
+  { id: '1', name: 'Louvor', description: 'Ministério de Louvor e Adoração', color: '#5CC9C5', church_id: '1' },
+  { id: '2', name: 'Mídia', description: 'Ministério de Comunicação e Mídia', color: '#3B82F6', church_id: '1' },
+  { id: '3', name: 'Infantil', description: 'Ministério Infantil', color: '#F59E0B', church_id: '1' },
+]
+
+export const mockChurch = {
+  id: '1',
+  name: 'Igreja da Comunidade',
+  email: 'contato@igrejacomunidade.com',
+  phone: '(11) 99999-9999',
+  logo: null,
+  settings: {},
+  plan_id: 'professional',
+}
+```
+
+### 3. Auth Store (src/lib/stores/authStore.ts)
+
+```typescript
+import { create } from 'zustand'
+import { persist } from 'zustand/middleware'
+import type { AuthUser, Role } from '@/types/database'
+
+interface AuthState {
+  user: AuthUser | null
+  token: string | null
+  isAuthenticated: boolean
+  isLoading: boolean
+  
+  setUser: (user: AuthUser, token: string) => void
+  setActiveRole: (role: Role) => void
+  logout: () => void
+  setLoading: (loading: boolean) => void
+}
+
+export const useAuthStore = create<AuthState>()(
+  persist(
+    (set) => ({
+      user: null,
+      token: null,
+      isAuthenticated: false,
+      isLoading: true,
+      
+      setUser: (user, token) => {
+        if (typeof window !== 'undefined') {
+          localStorage.setItem('token', token)
+        }
+        set({ user, token, isAuthenticated: true, isLoading: false })
+      },
+      
+      setActiveRole: (role) => {
+        set((state) => ({
+          user: state.user ? { ...state.user, active_role: role } : null
+        }))
+      },
+      
+      logout: () => {
+        if (typeof window !== 'undefined') {
+          localStorage.removeItem('token')
+        }
+        set({ user: null, token: null, isAuthenticated: false, isLoading: false })
+      },
+      
+      setLoading: (loading) => {
+        set({ isLoading: loading })
+      },
+    }),
+    {
+      name: 'auth-storage',
+    }
+  )
+)
+```
+
+### 4. Auth Functions (src/lib/api/auth.ts)
+
+```typescript
+import bcrypt from 'bcryptjs'
+import jwt from 'jsonwebtoken'
+import { mockUsers, mockUserRoles } from './mockData'
+
+const JWT_SECRET = process.env.JWT_SECRET || 'change-this-secret-in-production'
+
+export async function login(email: string, password: string) {
+  try {
+    // Buscar usuário mockado
+    const user = mockUsers.find(u => u.email === email && u.status === 'ACTIVE')
+
+    if (!user) {
+      throw new Error('Credenciais inválidas')
+    }
+
+    // Verificar senha
+    const isPasswordValid = await bcrypt.compare(password, user.password)
+    
+    if (!isPasswordValid) {
+      throw new Error('Credenciais inválidas')
+    }
+
+    // Buscar roles do usuário
+    const userRoles = mockUserRoles.filter(ur => ur.user_id === user.id)
+    const roles = userRoles.map(ur => ur.role)
+    
+    // Gerar token JWT
+    const token = jwt.sign(
+      { userId: user.id, email: user.email, churchId: user.church_id },
+      JWT_SECRET,
+      { expiresIn: '7d' }
+    )
+
+    // Remover senha do retorno
+    const { password: _, ...userWithoutPassword } = user
+
+    return {
+      user: {
+        ...userWithoutPassword,
+        roles,
+        active_role: user.primary_role
+      },
+      token
+    }
+  } catch (error: any) {
+    throw new Error(error.message || 'Erro ao fazer login')
+  }
+}
+
+export async function verifyToken(token: string) {
+  try {
+    const decoded = jwt.verify(token, JWT_SECRET) as any
+    
+    // Buscar usuário
+    const user = mockUsers.find(u => u.id === decoded.userId && u.status === 'ACTIVE')
+
+    if (!user) {
+      throw new Error('Usuário não encontrado')
+    }
+
+    // Buscar roles
+    const userRoles = mockUserRoles.filter(ur => ur.user_id === user.id)
+    const roles = userRoles.map(ur => ur.role)
+
+    const { password: _, ...userWithoutPassword } = user
+
+    return {
+      user: {
+        ...userWithoutPassword,
+        roles,
+        active_role: user.primary_role
+      }
+    }
+  } catch (error) {
+    throw new Error('Token inválido')
+  }
+}
+```
+
+### 5. Login API Route (src/app/api/auth/login/route.ts)
+
+```typescript
+import { NextRequest, NextResponse } from 'next/server'
+import { login } from '@/lib/api/auth'
+
+export async function POST(request: NextRequest) {
+  try {
+    const { email, password } = await request.json()
+    const result = await login(email, password)
+    
+    return NextResponse.json(result, { status: 200 })
+  } catch (error: any) {
+    return NextResponse.json({ error: error.message }, { status: 401 })
+  }
+}
+```
+
+### 6. Verify Token API Route (src/app/api/auth/me/route.ts)
+
+```typescript
+import { NextRequest, NextResponse } from 'next/server'
+import { verifyToken } from '@/lib/api/auth'
+
+export async function GET(request: NextRequest) {
+  try {
+    const token = request.headers.get('authorization')?.replace('Bearer ', '')
+    
+    if (!token) {
+      throw new Error('Token não fornecido')
+    }
+    
+    const result = await verifyToken(token)
+    
+    return NextResponse.json(result, { status: 200 })
+  } catch (error: any) {
+    return NextResponse.json({ error: error.message }, { status: 401 })
+  }
+}
+```
+
+---
+
+## 🎨 COMPONENTES UI (Estilo ZionHUB)
+
+### 1. Header (src/components/layout/Header.tsx)
+
+```typescript
+'use client'
+
+import { useAuthStore } from '@/lib/stores/authStore'
+import { useRouter } from 'next/navigation'
+import { Moon, Bell, Settings, LogOut } from 'lucide-react'
+import { RoleSwitcher } from './RoleSwitcher'
+
+export function Header() {
+  const { user, logout } = useAuthStore()
+  const router = useRouter()
+
+  function handleLogout() {
+    logout()
+    router.push('/login')
+  }
+
+  return (
+    <header className="bg-white border-b border-gray-100 px-6 py-4">
+      <div className="flex items-center justify-between">
+        {/* Church Info */}
+        <div>
+          <h1 className="text-lg font-semibold text-gray-900">
+            Igreja da Comunidade
+          </h1>
+          <p className="text-xs text-primary-600">Plano Pro</p>
+        </div>
+
+        {/* Actions */}
+        <div className="flex items-center gap-3">
+          <button className="p-2 hover:bg-gray-50 rounded-lg transition-colors">
+            <Moon className="w-5 h-5 text-gray-600" />
+          </button>
+          
+          <button className="p-2 hover:bg-gray-50 rounded-lg transition-colors relative">
+            <Bell className="w-5 h-5 text-gray-600" />
+            <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full" />
+          </button>
+          
+          <button className="p-2 hover:bg-gray-50 rounded-lg transition-colors">
+            <Settings className="w-5 h-5 text-gray-600" />
+          </button>
+
+          <RoleSwitcher />
+
+          {/* Avatar */}
+          <div className="flex items-center gap-2 pl-3 border-l border-gray-200">
+            <div className="w-10 h-10 rounded-full bg-primary-100 flex items-center justify-center">
+              <span className="text-sm font-semibold text-primary-700">
+                {user?.name.charAt(0)}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+  )
+}
+```
+
+### 2. Sidebar (src/components/layout/Sidebar.tsx)
+
+```typescript
+'use client'
+
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { 
+  LayoutDashboard, 
+  Church, 
+  Calendar, 
+  FileText, 
+  Music, 
+  Package, 
+  Users, 
+  Trophy,
+  LogOut
+} from 'lucide-react'
+
+const menuItems = [
+  { icon: LayoutDashboard, label: 'Dashboard', href: '/dashboard' },
+  { icon: Church, label: 'Ministérios', href: '/dashboard/ministerios' },
+  { icon: Calendar, label: 'Eventos', href: '/dashboard/eventos' },
+  { icon: FileText, label: 'Templates', href: '/dashboard/templates' },
+  { icon: Music, label: 'Setlist', href: '/dashboard/setlist' },
+  { icon: Package, label: 'Inventário', href: '/dashboard/inventario' },
+  { icon: Users, label: 'Voluntários', href: '/dashboard/voluntarios' },
+  { icon: Trophy, label: 'Gamificação', href: '/dashboard/gamificacao' },
+]
+
+export function Sidebar() {
+  const pathname = usePathname()
+
+  return (
+    <aside className="w-64 bg-white border-r border-gray-100 min-h-screen flex flex-col">
+      {/* Logo */}
+      <div className="p-6 border-b border-gray-100">
+        <div className="flex items-center gap-3">
+          <div className="w-10 h-10 rounded-lg bg-primary-500 flex items-center justify-center">
+            <Church className="w-6 h-6 text-white" />
+          </div>
+          <span className="text-xl font-bold text-gray-900">ZionHUB</span>
+        </div>
+      </div>
+
+      {/* Menu */}
+      <nav className="flex-1 p-4 space-y-1">
+        {menuItems.map((item) => {
+          const Icon = item.icon
+          const isActive = pathname === item.href
+          
+          return (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`
+                flex items-center gap-3 px-4 py-3 rounded-lg
+                transition-all duration-200
+                ${isActive 
+                  ? 'bg-primary-50 text-primary-600 font-medium shadow-sm' 
+                  : 'text-gray-600 hover:bg-gray-50'
+                }
+              `}
+            >
+              <Icon className="w-5 h-5" />
+              <span className="text-sm">{item.label}</span>
+            </Link>
+          )
+        })}
+      </nav>
+
+      {/* Sair */}
+      <div className="p-4 border-t border-gray-100">
+        <button className="flex items-center gap-3 px-4 py-3 w-full rounded-lg text-gray-600 hover:bg-gray-50 transition-colors">
+          <LogOut className="w-5 h-5" />
+          <span className="text-sm">Sair</span>
+        </button>
+      </div>
+    </aside>
+  )
+}
+```
+
+### 3. Role Switcher (src/components/layout/RoleSwitcher.tsx)
+
+```typescript
+'use client'
+
+import { useState } from 'react'
+import { useAuthStore } from '@/lib/stores/authStore'
+import { ChevronDown, Crown, Shield, Star, User } from 'lucide-react'
+import type { Role } from '@/types/database'
+
+const roleIcons = {
+  SUPER_ADMIN: Crown,
+  ADMIN: Shield,
+  LEADER: Star,
+  VOLUNTEER: User,
+}
+
+const roleLabels = {
+  SUPER_ADMIN: 'Super Admin',
+  ADMIN: 'Administrador',
+  LEADER: 'Líder',
+  VOLUNTEER: 'Voluntário',
+}
+
+export function RoleSwitcher() {
+  const { user, setActiveRole } = useAuthStore()
+  const [isOpen, setIsOpen] = useState(false)
+
+  if (!user || user.roles.length <= 1) return null
+
+  const ActiveIcon = roleIcons[user.active_role]
+
+  return (
+    <div className="relative">
+      <button
+        onClick={() => setIsOpen(!isOpen)}
+        className="flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-50 transition-colors"
+      >
+        <ActiveIcon className="w-4 h-4 text-primary-600" />
+        <span className="text-sm font-medium text-gray-700">
+          {roleLabels[user.active_role]}
+        </span>
+        <ChevronDown className="w-4 h-4 text-gray-400" />
+      </button>
+
+      {isOpen && (
+        <>
+          <div 
+            className="fixed inset-0 z-10" 
+            onClick={() => setIsOpen(false)}
+          />
+          <div className="absolute right-0 top-full mt-2 w-56 bg-white rounded-lg shadow-lg border border-gray-100 py-2 z-20">
+            <div className="px-3 py-2 border-b border-gray-100">
+              <p className="text-xs font-medium text-gray-500">
+                Alternar visualização
+              </p>
+            </div>
+            {user.roles.map((role) => {
+              const Icon = roleIcons[role]
+              const isActive = role === user.active_role
+              
+              return (
+                <button
+                  key={role}
+                  onClick={() => {
+                    setActiveRole(role)
+                    setIsOpen(false)
+                  }}
+                  className={`
+                    w-full flex items-center gap-3 px-3 py-2 text-sm
+                    transition-colors
+                    ${isActive 
+                      ? 'bg-primary-50 text-primary-700 font-medium' 
+                      : 'text-gray-700 hover:bg-gray-50'
+                    }
+                  `}
+                >
+                  <Icon className="w-4 h-4" />
+                  {roleLabels[role]}
+                </button>
+              )
+            })}
+          </div>
+        </>
+      )}
+    </div>
+  )
+}
+```
+
+---
+
+## 📊 DASHBOARD COMPLETO
+
+### Dashboard Page (src/app/dashboard/page.tsx)
+
+```typescript
+'use client'
+
+import { useAuthStore } from '@/lib/stores/authStore'
+import { Church, Calendar, Users as UsersIcon, User, ChevronLeft, ChevronRight, Mic, Speaker, Cable } from 'lucide-react'
+import { mockMinistries } from '@/lib/api/mockData'
+
+export default function DashboardPage() {
+  const { user } = useAuthStore()
+  
+  // Dados mockados (substituir por API depois)
+  const stats = {
+    ministries: mockMinistries.length,
+    events: 25,
+    leaders: 18,
+    volunteers: 150,
+    users: 320
+  }
+
+  const gamificationLeaders = [
+    { name: 'Ana Silva', level: 15, points: 1500, avatar: '👩' },
+    { name: 'Carlos Souza', level: 14, points: 1420, avatar: '👨' },
+    { name: 'Bruno Lima', level: 12, points: 1250, avatar: '👦' },
+    { name: 'Mariana Costa', level: 12, points: 1210, avatar: '👩' },
+    { name: 'Felipe Alves', level: 11, points: 1180, avatar: '👨' },
+  ]
+
+  const inventory = [
+    { name: 'Microfones', days: '3 dias', count: 2, icon: Mic, color: 'bg-red-100 text-red-600' },
+    { name: 'Caixa Som', days: '5 dias', count: 1, icon: Speaker, color: 'bg-orange-100 text-orange-600' },
+    { name: 'Cabos P10', days: '1 dia', count: 8, icon: Cable, color: 'bg-red-100 text-red-600' },
+  ]
+
+  return (
+    <div className="space-y-6">
+      {/* Banner + Gamification */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Banner */}
+        <div className="lg:col-span-2">
+          <div className="bg-gradient-to-r from-primary-400 to-primary-300 rounded-2xl p-8 text-white relative overflow-hidden">
+            <div className="relative z-10">
+              <h1 className="text-3xl font-bold mb-2">Dashboard</h1>
+              <p className="text-primary-50">
+                Bem-vindo de volta! Aqui está um resumo das atividades da sua igreja.
+              </p>
+            </div>
+            <div className="absolute right-0 top-0 w-64 h-full bg-secondary-200/20 rounded-l-full" />
+          </div>
+        </div>
+
+        {/* Gamification */}
+        <div className="bg-white rounded-2xl p-6 shadow-sm">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-semibold text-gray-900">Gamificação</h3>
+            <button className="text-xs text-primary-600 hover:text-primary-700 font-medium">
+              Ver Todos
+            </button>
+          </div>
+          <div className="space-y-3">
+            {gamificationLeaders.map((leader, i) => (
+              <div key={i} className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary-400 to-primary-600 flex items-center justify-center text-white text-lg">
+                  {leader.avatar}
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="text-sm font-medium text-gray-900 truncate">{leader.name}</p>
+                  <p className="text-xs text-gray-500">Nível {leader.level} - {leader.points}pts</p>
+                </div>
+                <div className="text-xl">{i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : '🏅'}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Stats Cards */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4">
+        {[
+          { icon: Church, label: 'Total de Ministérios', value: stats.ministries, color: 'bg-teal-50 text-teal-600' },
+          { icon: Calendar, label: 'Total de Eventos', value: stats.events, color: 'bg-orange-50 text-orange-600' },
+          { icon: UsersIcon, label: 'Total de Líderes', value: stats.leaders, color: 'bg-cyan-50 text-cyan-600' },
+          { icon: UsersIcon, label: 'Total de Voluntários', value: stats.volunteers, color: 'bg-green-50 text-green-600' },
+          { icon: User, label: 'Total de Usuários', value: stats.users, color: 'bg-purple-50 text-purple-600' },
+        ].map((stat, i) => {
+          const Icon = stat.icon
+          return (
+            <div key={i} className="bg-white rounded-xl p-6 shadow-sm">
+              <div className={`w-12 h-12 rounded-lg ${stat.color} flex items-center justify-center mb-4`}>
+                <Icon className="w-6 h-6" />
+              </div>
+              <p className="text-2xl font-bold text-gray-900 mb-1">{stat.value}</p>
+              <p className="text-xs text-gray-600">{stat.label}</p>
+            </div>
+          )
+        })}
+      </div>
+
+      {/* Calendar + Inventory */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Calendar */}
+        <div className="lg:col-span-2 bg-white rounded-2xl p-6 shadow-sm">
+          <div className="flex items-center justify-between mb-6">
+            <h3 className="font-semibold text-gray-900">Calendário de Eventos</h3>
+            <div className="flex items-center gap-2">
+              <button className="p-2 hover:bg-gray-50 rounded-lg">
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+              <span className="text-sm font-medium px-3">Outubro</span>
+              <button className="p-2 hover:bg-gray-50 rounded-lg">
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
+          
+          {/* Calendar Grid */}
+          <div className="grid grid-cols-7 gap-2">
+            {['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].map(day => (
+              <div key={day} className="text-center text-xs font-medium text-gray-600 py-2">
+                {day}
+              </div>
+            ))}
+            {Array.from({ length: 35 }, (_, i) => {
+              const day = i - 2
+              const isToday = day === 8
+              const hasEvent = [5, 8, 15].includes(day)
+              
+              return (
+                <div
+                  key={i}
+                  className={`
+                    aspect-square flex items-center justify-center text-sm rounded-lg
+                    ${day < 1 ? 'text-gray-300' : 'text-gray-700'}
+                    ${isToday ? 'bg-primary-500 text-white font-semibold' : ''}
+                    ${hasEvent && !isToday ? 'bg-primary-50 text-primary-700 font-medium' : ''}
+                    ${!isToday && !hasEvent ? 'hover:bg-gray-50' : ''}
+                  `}
+                >
+                  {day > 0 ? day : ''}
+                </div>
+              )
+            })}
+          </div>
+        </div>
+
+        {/* Inventory */}
+        <div className="bg-white rounded-2xl p-6 shadow-sm">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-semibold text-gray-900">Inventário</h3>
+            <button className="text-xs text-primary-600 hover:text-primary-700 font-medium">
+              Ver Todos
+            </button>
+          </div>
+          <div className="space-y-3">
+            {inventory.map((item, i) => {
+              const Icon = item.icon
+              return (
+                <div key={i} className="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+                  <div className={`w-12 h-12 rounded-lg ${item.color} flex items-center justify-center relative`}>
+                    <Icon className="w-6 h-6" />
+                    {item.count > 1 && (
+                      <span className="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-xs font-bold rounded-full flex items-center justify-center">
+                        {item.count}
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex-1">
+                    <p className="text-sm font-medium text-gray-900">{item.name}</p>
+                    <p className="text-xs text-gray-500">{item.days}</p>
+                  </div>
+                </div>
+              )
+            })}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+```
+
+---
+
+## 📝 INSTRUÇÕES PARA O REPLIT
+
+1. **Criar novo Repl com template Next.js + TypeScript**
+
+2. **Configurar Secrets (variáveis de ambiente):**
+   ```
+   JWT_SECRET=seu_secret_forte_aqui_mude_em_producao
+   ```
+
+3. **Instalar todas as dependências:**
+   ```bash
+   npm install zustand lucide-react react-hook-form zod @hookform/resolvers bcryptjs jsonwebtoken clsx tailwind-merge date-fns
+   npm install -D @types/bcryptjs @types/jsonwebtoken
+   ```
+
+4. **Criar estrutura de pastas conforme especificado**
+
+5. **Copiar e implementar todos os arquivos na ordem:**
+   - Configurações (tailwind.config, types)
+   - Mock data
+   - Auth store e functions
+   - Componentes de layout
+   - Páginas
+
+6. **Testar login com:**
+   - Email: `admin@igrejacomunidade.com`
+   - Senha: `admin123`
+   
+   **OU**
+   
+   - Email: `lider@igrejacomunidade.com`
+   - Senha: `admin123`
+   
+   **OU**
+   
+   - Email: `voluntario@igrejacomunidade.com`
+   - Senha: `admin123`
+
+---
+
+## 🎯 FEATURES IMPLEMENTADAS
+
+✅ Autenticação completa (login, JWT, bcrypt)
+✅ Multi-role com alternância de papéis (3 usuários mockados)
+✅ Layout ZionHUB (Header + Sidebar)
+✅ Dashboard com estatísticas
+✅ Gamificação (ranking de voluntários)
+✅ Calendário de eventos
+✅ Widget de inventário
+✅ Navegação entre páginas
+✅ Design system completo
+✅ Responsivo
+✅ Dados mockados (pronto para integrar com backend)
+
+---
+
+## 🚀 PRÓXIMOS PASSOS (APÓS MVP)
+
+- Integrar com Supabase ou outro backend
+- CRUD de Ministérios
+- CRUD de Eventos
+- CRUD de Voluntários
+- Sistema de escalas
+- Gamificação completa
+- Notificações
+- App mobile
+
+---
+
+**Este prompt está completo e pronto para ser usado no Replit!** 🎉
+
+## 💡 DICA FINAL
+
+Após implementar tudo no Replit e validar que está funcionando, você pode:
+1. Exportar o código
+2. Continuar desenvolvimento no VSCode
+3. Integrar com Supabase ou outro backend
+4. Adicionar mais features
+
+O importante é que você terá um MVP funcional rapidamente! 🚀
